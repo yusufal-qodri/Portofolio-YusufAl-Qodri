@@ -1,172 +1,183 @@
 /* ===== Theme tokens ===== */
 :root {
-  --bg: oklch(0.09 0.035 285);
-  --bg-2: oklch(0.14 0.04 285);
-  --bg-3: oklch(0.19 0.045 285);
-  --line: oklch(0.3 0.05 285);
-  --line-strong: oklch(0.4 0.055 285);
-  --fg: oklch(0.96 0.012 280);
-  --fg-muted: oklch(0.72 0.025 280);
-  --fg-dim: oklch(0.52 0.03 280);
-  --accent: oklch(0.72 0.17 295);        /* violet */
-  --accent-2: oklch(0.82 0.14 195);      /* cyan/teal */
-  --accent-soft: oklch(0.72 0.17 295 / 0.15);
-  --grad: linear-gradient(95deg, var(--accent) 0%, var(--accent-2) 100%);
-  --grad-soft: linear-gradient(95deg, color-mix(in oklch, var(--accent) 25%, transparent) 0%, color-mix(in oklch, var(--accent-2) 25%, transparent) 100%);
-  --shadow-1: 0 8px 32px oklch(0 0 0 / 0.35);
-  --shadow-2: 0 24px 64px oklch(0 0 0 / 0.5);
+  /* 4 Core Colors */
+  --c1: #1c023e; /* Deep Dark Background */
+  --c2: #6307ad; /* Deep Violet / Primary Accent */
+  --c3: #8327ea; /* Bright Purple / Secondary Accent */
+  --c4: #e551c2; /* Vivid Pink / Highlight */
+
+  --bg: var(--c1);
+  --bg-2: #260552;
+  --fg: #ffffff;
+  --fg-muted: #d8c8f0;
+
+  /* Gradasi Background menyatukan ke-4 warna secara murni dari 1 ke 4 */
+  --bg-gradient: linear-gradient(135deg,
+    #1c023e 0%,
+    #6307ad 35%,
+    #8327ea 70%,
+    #e551c2 100%
+  );
+
+  --accent: var(--c3);
+  --accent-2: var(--c4);
+  /* Gradasi tombol/elemen dari warna 2 ke warna 4 */
+  --grad: linear-gradient(135deg, var(--c2) 0%, var(--c4) 100%);
+  --shadow-1: 0 10px 30px rgba(0,0,0,0.3);
 
   --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --serif: "Instrument Serif", "Times New Roman", serif;
-  --body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --body: "Geist", "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --line: rgba(229, 81, 194, 0.2);
 }
 
 :root[data-theme="light"] {
-  --bg: oklch(0.975 0.005 270);
-  --bg-2: oklch(0.94 0.01 270);
-  --bg-3: oklch(0.9 0.012 270);
-  --line: oklch(0.85 0.015 270);
-  --line-strong: oklch(0.7 0.018 270);
-  --fg: oklch(0.16 0.025 270);
-  --fg-muted: oklch(0.4 0.025 270);
-  --fg-dim: oklch(0.55 0.02 270);
-  --accent: oklch(0.58 0.2 295);
-  --accent-2: oklch(0.65 0.15 195);
-  --accent-soft: oklch(0.58 0.2 295 / 0.14);
-  --grad: linear-gradient(95deg, var(--accent) 0%, var(--accent-2) 100%);
-  --grad-soft: linear-gradient(95deg, color-mix(in oklch, var(--accent) 25%, transparent) 0%, color-mix(in oklch, var(--accent-2) 25%, transparent) 100%);
+  --bg: #f4f0ff;
+  --bg-2: #e0d0ff;
+  --fg: #1c023e;
+  --fg-muted: #4a1d82;
+  --accent: #6307ad;
+  --accent-2: #e551c2;
+  --line: rgba(28, 2, 62, 0.15);
+  --bg-gradient: linear-gradient(160deg, #f4f0ff 0%, #e0d0ff 100%);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  background: var(--bg);
+  /* Background Utama: Gradasi dari warna 1 (#1c023e) sampai warna 2 (#6307ad) */
+  background: var(--bg-gradient);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--body);
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
-}
-
-html { overflow-x: hidden; }
-
-body {
-  overflow-x: hidden;
-  max-width: 100vw;
+  line-height: 1.6;
   min-height: 100vh;
-  position: relative;
 }
-/* Global faint grid lines so the backdrop is never flat */
+
+/* Background overlay menggunakan sentuhan warna 3 (#8327ea) dan warna 4 (#e551c2) */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--fg) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--fg) 5%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, black, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 35%, black, transparent 95%);
-}
-
-/* Localized violet glow spots — not a full wash */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
+  z-index: -1;
   background:
-    radial-gradient(28% 22% at 10% 8%, color-mix(in oklch, var(--accent) 55%, transparent) 0%, transparent 70%),
-    radial-gradient(24% 20% at 92% 88%, color-mix(in oklch, var(--accent-2) 45%, transparent) 0%, transparent 70%);
-  filter: blur(30px) saturate(125%);
+    radial-gradient(circle at 10% 20%, rgba(131, 39, 234, 0.25) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(229, 81, 194, 0.2) 0%, transparent 40%);
+  pointer-events: none;
 }
-
-:root[data-theme="light"] body::after {
-  background:
-    radial-gradient(60% 50% at 12% 8%, color-mix(in oklch, var(--accent) 14%, transparent) 0%, transparent 65%),
-    radial-gradient(55% 50% at 88% 92%, color-mix(in oklch, var(--accent-2) 12%, transparent) 0%, transparent 65%);
-}
-
-::selection { background: var(--accent); color: var(--bg); }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-img { max-width: 100%; display: block; }
+/* Teks dan Elemen menggunakan kombinasi terpisah dari 4 warna */
+::selection { background: var(--c4); color: white; }
 
-/* Hide native cursor when custom cursor is on */
-body[data-cursor="on"] * { cursor: none !important; }
+/* Navigasi */
+.nav {
+  background: rgba(28, 2, 62, 0.85) !important;
+  border-bottom: 1px solid rgba(229, 81, 194, 0.2) !important;
+}
 
-/* ===== Custom cursor — futuristic HUD reticle ===== */
+.nav-link.active {
+  background: var(--grad) !important;
+  color: white !important;
+}
+
+/* Tombol Utama (Gradasi Warna 2 ke Warna 4) */
+.btn.primary {
+  background: var(--grad) !important;
+  color: white !important;
+  border: none;
+  box-shadow: 0 4px 15px rgba(229, 81, 194, 0.4);
+}
+
+/* Fix teks yang sulit dibaca agar menggunakan gradasi berjalan dari Warna 1 ke 4 */
+.italic-accent,
+.about-hello,
+.about-name {
+  background: linear-gradient(90deg, #1c023e 0%, #6307ad 35%, #8327ea 70%, #e551c2 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+  text-shadow: none;
+  animation: textGradient 6s linear infinite;
+}
+
+@keyframes textGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Memastikan filter pill aktif dan badge terbaca jelas */
+.filter-pill.active {
+  background: #e551c2 !important;
+  color: white !important;
+  border-color: #e551c2 !important;
+}
+
+.exp-cat-badge {
+  background: rgba(229, 81, 194, 0.2) !important;
+  border: 1px solid #e551c2 !important;
+  color: #fbcfe8 !important;
+}
+
+/* Pastikan semua teks di dalam card yang tadinya gelap menjadi terang */
+.exp-role, .cert-title, .about-card-name {
+  color: #ffffff !important;
+}
+
+/* Label Seksi menggunakan Warna 4 (#e551c2) */
+.section-label {
+  color: var(--c4) !important;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+/* Hero Tag menggunakan Warna 3 (#8327ea) untuk border */
+.hero-tag {
+  background: rgba(28, 2, 62, 0.6);
+  border: 1px solid var(--c3);
+  color: #ffffff !important;
+  padding: 8px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+}
+
+.hero-sub {
+  color: #ffffff !important;
+  font-size: 1.15rem;
+  opacity: 0.95;
+}
+
+.exp-desc, .cert-desc, .about-body {
+  color: #f3e8ff !important;
+}
+
+.hero-sub strong {
+  color: var(--c4); /* Warna 4 untuk highlight teks penting */
+}
+
+/* Nonaktifkan kursor kustom */
 .cursor-dot, .cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 10001;
-  will-change: transform;
-  transition: opacity .2s ease;
+  display: none !important;
 }
 
-/* Core: 3D holographic arrow pointer — tip anchored at hotspot (0,0) */
-.cursor-dot {
-  width: 38px; height: 38px;
-  will-change: transform;
-  filter: drop-shadow(0 0 7px rgba(47, 123, 255, 0.6));
-}
-.cursor-dot svg {
-  width: 100%; height: 100%;
-  display: block;
-  overflow: visible;
+/* Memastikan Card dan Komponen Terbaca Jelas di Atas Background */
+.experience-card, .cert-card, .skill-panel, .service-card, .about-card {
+  background: rgba(28, 2, 62, 0.7) !important;
+  border: 1px solid rgba(131, 39, 234, 0.3) !important;
+  backdrop-filter: blur(12px);
 }
 
-/* Reticle ring: rotating dashed targeting circle + corner brackets */
-.cursor-ring {
-  width: 40px; height: 40px;
-  border: 1.5px dashed var(--accent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  opacity: .85;
-  animation: cursor-spin 6s linear infinite;
-  transition: width .25s ease, height .25s ease, border-color .25s ease, opacity .2s ease, background .25s ease;
+.experience-card:hover, .cert-card:hover, .service-card:hover {
+  border-color: var(--c4) !important;
+  box-shadow: 0 10px 30px rgba(229, 81, 194, 0.2) !important;
 }
-@keyframes cursor-spin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to   { transform: translate(-50%, -50%) rotate(360deg); }
-}
-/* Crosshair ticks */
-.cursor-ring::before,
-.cursor-ring::after {
-  content: "";
-  position: absolute;
-  background: var(--accent);
-  opacity: .55;
-}
-.cursor-ring::before {
-  top: 50%; left: -8px; right: -8px; height: 1px;
-  transform: translateY(-50%);
-}
-.cursor-ring::after {
-  left: 50%; top: -8px; bottom: -8px; width: 1px;
-  transform: translateX(-50%);
-}
-.cursor-ring.hover {
-  width: 70px; height: 70px;
-  border-color: var(--accent-2, var(--accent));
-  border-style: solid;
-  background: var(--accent-soft);
-  box-shadow:
-    0 0 10px var(--accent-soft),
-    inset 0 0 14px var(--accent-soft);
-  opacity: 1;
-}
-body[data-cursor="off"] .cursor-dot,
-body[data-cursor="off"] .cursor-ring { display: none; }
 
 /* ===== Loading screen ===== */
 .loader {
@@ -240,7 +251,7 @@ body[data-cursor="off"] .cursor-ring { display: none; }
 }
 .loader-bar-fill {
   position: absolute; left: 0; top: 0; bottom: 0;
-  background: var(--grad);
+  background: var(--accent);
   transform-origin: left;
   transition: width 0.1s linear;
 }
@@ -635,36 +646,15 @@ h1, h2, h3, h4 {
   -webkit-mask-image: radial-gradient(circle, black 40%, transparent 75%);
 }
 .hero > * { position: relative; z-index: 1; }
-.hero-tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--fg-muted);
-  display: flex; align-items: center; gap: 12px;
-  /* push the left column (tag → heading → sub → buttons) down. The skill
-     panel is pulled back up by the same amount below so only the left
-     content moves. */
-  margin-top: var(--hero-shift);
-}
-.hero { --hero-shift: clamp(90px, 17vh, 220px); }
-.hero-tag-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: oklch(0.7 0.16 145);
-  box-shadow: 0 0 12px oklch(0.7 0.16 145);
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.85fr);
   gap: 48px;
   align-items: start;
   flex: 1;
+  margin-top: var(--hero-shift);
 }
+.hero { --hero-shift: clamp(90px, 17vh, 220px); }
 .hero-left {
   display: flex;
   flex-direction: column;

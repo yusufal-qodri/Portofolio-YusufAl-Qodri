@@ -53,10 +53,6 @@ export default function Hero(props) {
   return (
     <section id="home" className="section hero">
       <div ref={revealRef} className="reveal reveal-anim">
-        <div className="hero-tag anim-left" style={{ "--d": "60ms" }}>
-          <span className="hero-tag-dot" />
-          Berbasis di Pasuruan, Indonesia · Terbuka untuk Kolaborasi
-        </div>
         <div className="hero-grid">
           <div className="hero-left">
             <h1 className="hero-title hero-title-rotator anim-left" style={{ "--d": "220ms" }}>
