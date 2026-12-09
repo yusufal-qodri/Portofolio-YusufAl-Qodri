@@ -1076,7 +1076,6 @@ h1, h2, h3, h4 {
 .reveal-anim .anim-up {
   opacity: 0;
   transition: none;
-  will-change: opacity, transform;
 }
 .reveal-anim .anim-left  { transform: translate3d(-48px, 0, 0); }
 .reveal-anim .anim-right { transform: translate3d(48px, 0, 0); }
@@ -2983,6 +2982,9 @@ h1, h2, h3, h4 {
     padding: 20px 18px;
     border-radius: 16px;
     gap: 12px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(38, 5, 82, 0.88);
   }
   .exp-card-header {
     flex-direction: column;
@@ -3037,6 +3039,16 @@ h1, h2, h3, h4 {
   .cert-card {
     padding: 20px 18px;
     border-radius: 16px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(38, 5, 82, 0.88);
+  }
+  .certificates-section .reveal,
+  .certificates-section .reveal-anim .anim-left,
+  .certificates-section .reveal-anim .anim-right,
+  .certificates-section .reveal-anim .anim-up {
+    opacity: 1;
+    transform: none;
   }
   .cert-btn {
     min-height: 42px;

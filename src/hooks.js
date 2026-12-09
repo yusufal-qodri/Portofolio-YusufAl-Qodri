@@ -26,27 +26,32 @@ export function useReveal(opts) {
     const el = ref.current;
     if (!el || !enabled) return;
     let pending = 0;
+
+    const show = () => {
+      if (repeat) {
+        if (scrollDir === "down") {
+          cancelAnimationFrame(pending);
+          el.classList.remove("in");
+          void el.offsetWidth;
+          pending = requestAnimationFrame(() => {
+            pending = requestAnimationFrame(() => el.classList.add("in"));
+          });
+        } else {
+          cancelAnimationFrame(pending);
+          el.classList.add("instant");
+          el.classList.add("in");
+        }
+      } else {
+        el.classList.add("in");
+      }
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            if (repeat) {
-              if (scrollDir === "down") {
-                cancelAnimationFrame(pending);
-                el.classList.remove("in");
-                void el.offsetWidth;
-                pending = requestAnimationFrame(() => {
-                  pending = requestAnimationFrame(() => el.classList.add("in"));
-                });
-              } else {
-                cancelAnimationFrame(pending);
-                el.classList.add("instant");
-                el.classList.add("in");
-              }
-            } else {
-              el.classList.add("in");
-              io.unobserve(el);
-            }
+            show();
+            if (!repeat) io.unobserve(el);
           } else if (repeat) {
             cancelAnimationFrame(pending);
             el.classList.remove("in");
@@ -56,10 +61,18 @@ export function useReveal(opts) {
       },
       {
         threshold: opts.threshold ?? 0,
-        rootMargin: opts.rootMargin || "0px 0px -32px 0px",
+        rootMargin: opts.rootMargin || "80px 0px 80px 0px",
       }
     );
     io.observe(el);
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add("instant");
+      el.classList.add("in");
+      if (!repeat) io.unobserve(el);
+    }
+
     return () => {
       cancelAnimationFrame(pending);
       io.disconnect();

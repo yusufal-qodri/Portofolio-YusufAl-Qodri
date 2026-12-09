@@ -231,7 +231,7 @@ const CERTIFICATES = [
 const PROVIDERS = ["Semua", "Tempa AI", "Dicoding", "MySkill"];
 
 export default function Certificates() {
-  const ref = useReveal({ repeat: true });
+  const ref = useReveal({ repeat: false });
   const [filter, setFilter] = useState("Semua");
 
   const filtered =
