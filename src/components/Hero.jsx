@@ -15,8 +15,8 @@ const ERASE_MS = 32; // delay between erasing each character
 const HOLD_MS = 2000; // pause once the full phrase is typed
 const GAP_MS = 350; // pause after erase, before the next phrase
 
-export default function Hero(props) {
-  const revealRef = useReveal({ repeat: true, enabled: !props.loading });
+export default function Hero() {
+  const revealRef = useReveal({ repeat: true });
   const scrollTo = (e, id) => {
     e.preventDefault();
     const el = document.getElementById(id);
