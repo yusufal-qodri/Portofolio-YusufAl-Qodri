@@ -55,8 +55,8 @@ export function useReveal(opts) {
         });
       },
       {
-        threshold: opts.threshold || 0.15,
-        rootMargin: opts.rootMargin || "0px 0px -10% 0px",
+        threshold: opts.threshold ?? 0,
+        rootMargin: opts.rootMargin || "0px 0px -32px 0px",
       }
     );
     io.observe(el);
